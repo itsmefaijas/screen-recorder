@@ -1,0 +1,1 @@
+{ "name": "screen-recorder", "version": "1.0.0", "private": true, "description": "Browser screen recorder with mic, system audio and camera bubble", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

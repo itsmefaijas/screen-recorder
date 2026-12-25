@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screen Recorder — record your screen in the browser, free</title>
+<meta name="description" content="Record your screen, a window or a browser tab with your microphone and an optional camera bubble. No install, no account, no watermark. The video never leaves your computer.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Screen Recorder</h1><p>Screen, voice and camera. No install, no watermark.</p></header>
+<main>
+<section class="card" id="setup">
+  <div class="row">
+    <label class="field"><span><input id="mic" type="checkbox" checked> Microphone</span></label>
+    <label class="field"><span><input id="sys" type="checkbox" checked> Tab or system sound (when the browser offers it)</span></label>
+    <label class="field"><span><input id="cam" type="checkbox"> Camera bubble</span></label>
+    <label class="field">Bubble corner<select id="corner"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tr">Top right</option><option value="tl">Top left</option></select></label>
+  </div>
+  <div class="row">
+    <label class="field">Quality<select id="q"><option value="720">720p</option><option value="1080" selected>1080p</option><option value="1440">1440p</option></select></label>
+    <label class="field">Frame rate<select id="fps"><option>24</option><option selected>30</option><option>60</option></select></label>
+    <label class="field"><span><input id="mp4" type="checkbox"> Prefer MP4 (if your browser can)</span></label>
+  </div>
+  <div class="row"><button class="primary" id="start" type="button">Start recording</button></div>
+  <p class="note" id="support"></p>
+</section>
+<section class="card" id="live" hidden>
+  <p class="big"><span class="rec"></span><span id="timer">0:00</span></p>
+  <p class="note" id="size">0 KB</p>
+  <div class="row"><button id="pause" type="button">Pause</button><button class="primary" id="stop" type="button">Stop and save</button></div>
+</section>
+<section class="card"><h2>Recordings</h2><p class="note" id="empty">Your recordings will appear here. They stay in this tab until you download them.</p><div class="clips" id="clips"></div></section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/screen-recorder">Source on GitHub</a> · MIT</footer>
+<script src="rec.js"></script><script src="app.js"></script>
+</body></html>

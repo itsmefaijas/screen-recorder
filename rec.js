@@ -26,5 +26,25 @@
     var d = Math.round(Math.min(w, h) * (frac || 0.22)), m = Math.round(Math.min(w, h) * 0.03);
     return { x: /l$/.test(corner) ? m : w - d - m, y: /^t/.test(corner) ? m : h - d - m, d: d };
   }
-  return { TYPES: TYPES, pickType: pickType, ext: ext, fileName: fileName, clock: clock, videoConstraints: videoConstraints, bitrate: bitrate, sizeMB: sizeMB, bytes: bytes, bubble: bubble };
+
+  /** YouTube chapter list from markers [{ms, label}]. YouTube needs 0:00 first, 3+ chapters, each 10 s or longer. */
+  function chapters(markers, totalMs) {
+    var list = (markers || []).slice().sort(function (a, b) { return a.ms - b.ms; }), out = [{ ms: 0, label: 'Intro' }], warn = [];
+    list.forEach(function (m) { if (m.ms < 1000) { if (m.label) out[0].label = m.label; return; } out.push({ ms: m.ms, label: m.label || 'Part ' + (out.length + 1) }); });
+    var merged = [out[0]];
+    for (var i = 1; i < out.length; i++) { if (out[i].ms - merged[merged.length - 1].ms < 10000) { warn.push('Joined "' + out[i].label + '" into the chapter before it (chapters must be at least 10 seconds).'); continue; } merged.push(out[i]); }
+    if (totalMs && merged.length > 1 && totalMs - merged[merged.length - 1].ms < 10000) { warn.push('The last chapter is shorter than 10 seconds.'); }
+    if (merged.length < 3) warn.push('YouTube shows chapters only when there are at least 3.');
+    return { text: merged.map(function (c) { return clock(c.ms) + ' ' + c.label; }).join('\n'), list: merged, warnings: warn };
+  }
+  /** Size for a planned length, for the setup screen. */
+  function estimate(q, minutes, audio) { var mb = sizeMB(q, minutes * 60, audio); return mb < 1024 ? Math.round(mb) + ' MB' : (mb / 1024).toFixed(1) + ' GB'; }
+  /** Microphone level 0–1 from analyser time-domain bytes (128 = silence). */
+  function level(bytes) { var s = 0; for (var i = 0; i < bytes.length; i++) { var v = (bytes[i] - 128) / 128; s += v * v; } return bytes.length ? Math.min(1, Math.sqrt(s / bytes.length) * 3) : 0; }
+  /** True when a time limit in minutes (0 = none) has been reached. */
+  function overLimit(ms, minutes) { return !!minutes && ms >= minutes * 60000; }
+  /** Bubble with a size choice: s/m/l fractions of the shorter side. */
+  var BUBBLE = { s: 0.16, m: 0.22, l: 0.3 };
+
+  return { chapters: chapters, estimate: estimate, level: level, overLimit: overLimit, BUBBLE: BUBBLE, TYPES: TYPES, pickType: pickType, ext: ext, fileName: fileName, clock: clock, videoConstraints: videoConstraints, bitrate: bitrate, sizeMB: sizeMB, bytes: bytes, bubble: bubble };
 });

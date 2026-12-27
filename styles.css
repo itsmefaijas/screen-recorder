@@ -98,3 +98,8 @@ footer a{color:var(--blue);font-weight:600}
 @keyframes blink{50%{opacity:.2}}
 video{max-width:100%;border-radius:.5rem;background:#000}
 .clips{display:grid;gap:.8rem}.clip{display:grid;gap:.4rem}
+
+/* v3 features */
+.meter{height:.45rem;border-radius:999px;background:var(--line);overflow:hidden;margin:.4rem 0}.meter i{display:block;height:100%;width:0;background:var(--grad);transition:width .1s}
+.countdown{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:30vmin;font-weight:800;background:rgba(10,26,47,.6);color:#fff;z-index:50}
+.marks input{max-width:16rem}.clip pre{white-space:pre-wrap}

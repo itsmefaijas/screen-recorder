@@ -18,3 +18,18 @@ test('quality, size, bubble', () => {
   assert.deepEqual(R.bubble(1920, 1080, 'br', 0.25), { x: 1618, y: 778, d: 270 });
   assert.deepEqual(R.bubble(1920, 1080, 'tl', 0.25), { x: 32, y: 32, d: 270 });
 });
+
+test('chapters for YouTube', () => {
+  const c = R.chapters([{ ms: 65000, label: 'Setup' }, { ms: 70000, label: 'Too close' }, { ms: 300000, label: 'Results' }, { ms: 500, label: 'Welcome' }], 400000);
+  assert.equal(c.text, '0:00 Welcome\n1:05 Setup\n5:00 Results');
+  assert.equal(c.warnings.length, 1); assert.match(c.warnings[0], /Too close/);
+  assert.ok(R.chapters([{ ms: 30000 }], 60000).warnings.some(w => /at least 3/.test(w)));
+  assert.ok(R.chapters([{ ms: 20000 }, { ms: 40000 }], 45000).warnings.some(w => /last chapter/.test(w)));
+});
+
+test('estimate, level, limit', () => {
+  assert.equal(R.estimate('1080', 10, false), '358 MB'); assert.equal(R.estimate('1440', 60, true), '3.4 GB');
+  assert.equal(R.level(new Uint8Array(100).fill(128)), 0); assert.ok(R.level(Uint8Array.from({ length: 100 }, (_, i) => i % 2 ? 200 : 56)) > 0.9);
+  assert.ok(R.overLimit(600000, 10)); assert.ok(!R.overLimit(599000, 10)); assert.ok(!R.overLimit(9e9, 0));
+  assert.equal(R.bubble(1920, 1080, 'br', R.BUBBLE.l).d, 324);
+});

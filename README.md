@@ -25,4 +25,4 @@ Screen capture needs `https` or `localhost`, so run a small server, for example 
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
